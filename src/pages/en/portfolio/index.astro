@@ -10,7 +10,7 @@ const projects = projectsEn;
 
 <Base
   title="Portfolio"
-  description="Aksara Developer portfolio: Faraysz portfolio website. Real production software, never mockups."
+  description="Aksara Developer portfolio: Faraysz portfolio website and Laila & Rahmad digital wedding invitation. Real production software, never mockups."
   lang="en"
 >
   <PageHero
@@ -21,9 +21,9 @@ const projects = projectsEn;
   />
 
   <section class="shell border-t border-line pb-16">
-    <div class="space-y-8">
+    <div class="grid gap-6 md:grid-cols-2">
       {projects.map((project) => (
-        <ProjectCard project={project} lang="en" />
+        <ProjectCard project={project} compact={true} lang="en" />
       ))}
     </div>
 

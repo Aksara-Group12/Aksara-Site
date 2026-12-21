@@ -5,6 +5,7 @@ import { site, getSite } from '../data/site';
 import { getEquivalentPath, type Locale } from '../data/i18n';
 import Navbar from '../components/Navbar.astro';
 import LogoMark from '../components/LogoMark.astro';
+import LogoSprite from '../components/LogoSprite.astro';
 import Footer from '../components/Footer.astro';
 import WhatsappFloat from '../components/WhatsappFloat.astro';
 
@@ -21,7 +22,7 @@ const { lang = detectedLocale, ogTitle } = Astro.props;
 
 const currentSite = getSite(lang);
 const description = Astro.props.description ?? currentSite.description;
-const pageTitle = Astro.props.title === currentSite.name ? Astro.props.title : `${Astro.props.title} — ${currentSite.name}`;
+const pageTitle = Astro.props.title === currentSite.name ? Astro.props.title : `${Astro.props.title} - ${currentSite.name}`;
 
 const canonical = new URL(pathname, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
@@ -82,20 +83,33 @@ const enUrl = new URL(enPath, site.url).href;
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${currentSite.name} — ${currentSite.tagline}`} />
+    <meta property="og:image:alt" content={`${currentSite.name} - ${currentSite.tagline}`} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'id_ID'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle ?? pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={`${currentSite.name} — ${currentSite.tagline}`} />
+    <meta name="twitter:image:alt" content={`${currentSite.name} - ${currentSite.tagline}`} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap"
     />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap"
+      />
+    </noscript>
     <link rel="stylesheet" href={globalCss} />
 
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -114,6 +128,7 @@ const enUrl = new URL(enPath, site.url).href;
     })} />
   </head>
   <body class="min-h-screen bg-parchment-100 antialiased">
+    <LogoSprite />
     <div class="ambient-bg" aria-hidden="true"></div>
 
     <div

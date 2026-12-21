@@ -7,6 +7,10 @@ import { site } from './src/data/site.ts';
 // https://astro.build/config
 export default defineConfig({
   site: site.url,
+  compressHTML: true,
+  prefetch: {
+    defaultStrategy: 'hover',
+  },
   i18n: {
     defaultLocale: 'id',
     locales: ['id', 'en'],

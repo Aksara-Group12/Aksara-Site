@@ -27,26 +27,131 @@ const t = ui[lang];
         </p>
       </div>
 
-      <div class="divide-y divide-line border-t border-line">
+      <div class="faq-list divide-y divide-line border-t border-line" data-faq-group>
         {
-          items.map((item, index) => (
-            <details class="group py-1" open={index === 0}>
-              <summary class="flex cursor-pointer list-none items-start gap-4 py-5 [&::-webkit-details-marker]:hidden">
-                <span class="mt-0.5 font-mono text-[11px] text-navy-600/70">{String(index + 1).padStart(2, '0')}</span>
-                <span class="flex-1 text-[15px] font-medium text-navy-950 group-open:text-gold-600">
-                  {item.question}
-                </span>
-                <span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-line text-navy-700 transition-transform group-open:rotate-45 group-open:border-gold-500 group-open:text-gold-600">
-                  <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" stroke-linecap="round" />
-                  </svg>
-                </span>
-              </summary>
-              <p class="pr-10 pb-6 pl-9 text-sm leading-relaxed text-navy-700">{item.answer}</p>
-            </details>
-          ))
+          items.map((item, index) => {
+            const isOpen = index === 0;
+            const panelId = `faq-panel-${lang}-${index}`;
+            const triggerId = `faq-trigger-${lang}-${index}`;
+            return (
+              <div class="faq-item py-1" data-open={isOpen ? 'true' : 'false'}>
+                <button
+                  type="button"
+                  id={triggerId}
+                  class="faq-trigger flex w-full cursor-pointer items-start gap-4 py-5 text-left"
+                  aria-expanded={isOpen ? 'true' : 'false'}
+                  aria-controls={panelId}
+                >
+                  <span class="mt-0.5 font-mono text-[11px] text-navy-600/70">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="faq-question flex-1 text-[15px] font-medium text-navy-950 transition-colors duration-300">
+                    {item.question}
+                  </span>
+                  <span class="faq-icon mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-line text-navy-700 transition-all duration-300">
+                    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </button>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  class="faq-panel"
+                  aria-hidden={isOpen ? 'false' : 'true'}
+                >
+                  <div class="faq-panel-inner">
+                    <p class="pr-10 pb-6 pl-9 text-sm leading-relaxed text-navy-700">{item.answer}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })
         }
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .faq-item[data-open='true'] .faq-question {
+    color: var(--color-gold-600);
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+    border-color: var(--color-gold-500);
+    color: var(--color-gold-600);
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.26s ease;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+    transform: translateY(-4px);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .faq-item[data-open='true'] .faq-panel-inner {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-panel,
+    .faq-panel-inner,
+    .faq-icon,
+    .faq-question {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function setupFaqAccordions() {
+    document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+      if (group.dataset.faqInit === 'true') return;
+      group.dataset.faqInit = 'true';
+
+      const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+
+      const setOpen = (item: HTMLElement, open: boolean) => {
+        item.dataset.open = open ? 'true' : 'false';
+        const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+        const panel = item.querySelector<HTMLElement>('.faq-panel');
+        if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (panel) panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      };
+
+      items.forEach((item) => {
+        const trigger = item.querySelector<HTMLButtonElement>('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const willOpen = item.dataset.open !== 'true';
+          items.forEach((other) => {
+            if (other !== item && other.dataset.open === 'true') {
+              setOpen(other, false);
+            }
+          });
+          setOpen(item, willOpen);
+        });
+      });
+    });
+  }
+
+  setupFaqAccordions();
+  document.addEventListener('astro:page-load', setupFaqAccordions);
+</script>
