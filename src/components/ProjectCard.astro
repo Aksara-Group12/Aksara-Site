@@ -54,10 +54,6 @@ const modalId = `modal-${project.slug}`;
     <div class="flex flex-wrap items-center gap-2">
       <span class="chip text-xs">{project.industry}</span>
       <span class="chip text-xs">{project.year}</span>
-      <span class="ml-auto flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-gold-600 uppercase">
-        <span class="size-1.5 rounded-full bg-gold-500 animate-pulse"></span>
-        live
-      </span>
     </div>
 
     <!-- Title & Client -->
@@ -91,10 +87,10 @@ const modalId = `modal-${project.slug}`;
         class="card-trigger btn btn-primary flex-1 justify-center gap-2 text-xs py-2.5 px-4 font-semibold shadow-sm transition-all hover:scale-[1.01]"
         data-modal-target={modalId}
       >
-        <svg class="size-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="size-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          <path d="M12 16v-4"></path>
+          <circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"></circle>
         </svg>
         <span>{t.projectFullDetailBtn}</span>
       </button>
@@ -104,7 +100,7 @@ const modalId = `modal-${project.slug}`;
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-ghost justify-center gap-2 border-line bg-parchment-100/60 hover:bg-gold-500/10 hover:border-gold-500/60 text-xs py-2.5 px-4 font-semibold text-navy-900 transition-all"
-        title={`${t.projectVisitBtn} (${project.domain})`}
+        title={t.projectVisitBtn}
       >
         <span>{t.projectVisitBtn}</span>
         <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -117,14 +113,14 @@ const modalId = `modal-${project.slug}`;
     </div>
   </div>
 
-  <!-- Native HTML5 Dialog Pop-up Detail dengan Animasi Halus -->
+  <!-- Native HTML5 Dialog Pop-up Detail -->
   <dialog
     id={modalId}
-    class="project-modal fixed inset-0 m-auto max-h-[90vh] w-[92vw] max-w-2xl overflow-y-auto rounded-2xl border border-line bg-parchment-50 p-0 text-navy-900 shadow-2xl"
+    class="project-modal fixed inset-0 m-auto max-h-[90vh] w-[92vw] max-w-2xl overflow-y-auto rounded-2xl border border-line bg-parchment-50 p-0 text-navy-900 shadow-xl"
   >
     <div class="flex flex-col">
       <!-- Modal Header -->
-      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-parchment-50/95 px-6 py-4 backdrop-blur-md">
+      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-parchment-50 px-6 py-4">
         <div class="min-w-0 pr-4">
           <div class="flex items-center gap-2">
             <span class="chip text-[11px]">{project.industry}</span>
@@ -151,17 +147,18 @@ const modalId = `modal-${project.slug}`;
       <!-- Modal Body (Detail Lengkap) -->
       <div class="space-y-6 p-6">
         <!-- Preview Mockup -->
-        <div class="modal-item-animate overflow-hidden rounded-xl">
+        <div class="overflow-hidden rounded-xl">
           <SitePreview
             src={project.preview}
             alt={project.previewAlt}
             domain={project.domain}
-            class="shadow-md"
+            loading="eager"
+            class="shadow-sm"
           />
         </div>
 
         <!-- Deskripsi Lengkap -->
-        <div class="modal-item-animate">
+        <div>
           <h3 class="text-xs font-bold tracking-wider uppercase text-navy-600">{t.projectAboutTitle}</h3>
           <p class="mt-2 text-sm leading-relaxed text-navy-800">
             {project.summary}
@@ -170,7 +167,7 @@ const modalId = `modal-${project.slug}`;
 
         <!-- Fitur & Sorotan -->
         {project.highlights && project.highlights.length > 0 && (
-          <div class="modal-item-animate">
+          <div>
             <h3 class="text-xs font-bold tracking-wider uppercase text-navy-600">{t.projectHighlightsTitle}</h3>
             <ul class="mt-2 space-y-2">
               {project.highlights.map((item) => (
@@ -184,7 +181,7 @@ const modalId = `modal-${project.slug}`;
         )}
 
         <!-- Stack Teknologi -->
-        <div class="modal-item-animate">
+        <div>
           <h3 class="text-xs font-bold tracking-wider uppercase text-navy-600">{t.projectStackTitle}</h3>
           <div class="mt-2.5 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
@@ -197,7 +194,7 @@ const modalId = `modal-${project.slug}`;
       </div>
 
       <!-- Modal Footer -->
-      <div class="sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-3 border-t border-line bg-parchment-50/95 px-6 py-4 backdrop-blur-md">
+      <div class="sticky bottom-0 z-10 flex flex-wrap items-center justify-end gap-3 border-t border-line bg-parchment-50 px-6 py-4">
         <button
           type="button"
           class="modal-close-btn btn btn-ghost text-xs px-4 py-2 text-navy-700 hover:bg-parchment-200/60"
@@ -211,7 +208,7 @@ const modalId = `modal-${project.slug}`;
           rel="noopener noreferrer"
           class="btn btn-primary text-xs px-5 py-2 font-semibold shadow-md flex items-center gap-2 hover:scale-[1.02] transition-transform"
         >
-          <span>{t.projectVisitBtn} ({project.domain})</span>
+          <span>{t.projectVisitBtn}</span>
           <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
             <polyline points="15 3 21 3 21 9"></polyline>
@@ -224,91 +221,58 @@ const modalId = `modal-${project.slug}`;
 </article>
 
 <style>
-  /* Animasi Masuk Pop-up & Backdrop */
+  .project-modal::backdrop {
+    background-color: rgba(10, 28, 51, 0.56);
+  }
+
   .project-modal[open] {
-    animation: modalPopIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+    animation: modalPopIn 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .project-modal[open]::backdrop {
-    animation: backdropFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: backdropFadeIn 0.16s ease-out forwards;
   }
 
-  /* Animasi Keluar Pop-up & Backdrop */
   .project-modal.modal-closing {
-    animation: modalPopOut 0.22s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+    will-change: transform, opacity;
+    animation: modalPopOut 0.12s ease-in forwards;
   }
 
   .project-modal.modal-closing::backdrop {
-    animation: backdropFadeOut 0.22s cubic-bezier(0.32, 0, 0.67, 0) forwards;
+    animation: backdropFadeOut 0.12s ease-in forwards;
   }
 
   @keyframes modalPopIn {
-    0% {
+    from {
       opacity: 0;
-      transform: scale(0.92) translateY(16px);
+      transform: translateY(8px) scale(0.98);
     }
-    100% {
+    to {
       opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: translateY(0) scale(1);
     }
   }
 
   @keyframes modalPopOut {
-    0% {
+    from {
       opacity: 1;
-      transform: scale(1) translateY(0);
+      transform: translateY(0) scale(1);
     }
-    100% {
+    to {
       opacity: 0;
-      transform: scale(0.94) translateY(10px);
+      transform: translateY(6px) scale(0.98);
     }
   }
 
   @keyframes backdropFadeIn {
-    0% {
-      opacity: 0;
-      background-color: rgba(10, 28, 51, 0);
-      backdrop-filter: blur(0px);
-    }
-    100% {
-      opacity: 1;
-      background-color: rgba(10, 28, 51, 0.68);
-      backdrop-filter: blur(6px);
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   @keyframes backdropFadeOut {
-    0% {
-      opacity: 1;
-      background-color: rgba(10, 28, 51, 0.68);
-      backdrop-filter: blur(6px);
-    }
-    100% {
-      opacity: 0;
-      background-color: rgba(10, 28, 51, 0);
-      backdrop-filter: blur(0px);
-    }
-  }
-
-  /* Micro-animation stagger untuk isi konten modal */
-  .project-modal[open] .modal-item-animate {
-    animation: itemSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  .project-modal[open] .modal-item-animate:nth-child(1) { animation-delay: 0.05s; }
-  .project-modal[open] .modal-item-animate:nth-child(2) { animation-delay: 0.1s; }
-  .project-modal[open] .modal-item-animate:nth-child(3) { animation-delay: 0.15s; }
-  .project-modal[open] .modal-item-animate:nth-child(4) { animation-delay: 0.2s; }
-
-  @keyframes itemSlideUp {
-    0% {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 1; }
+    to { opacity: 0; }
   }
 </style>
 

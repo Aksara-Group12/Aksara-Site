@@ -2,12 +2,12 @@
 interface Props {
   src: string;
   alt: string;
-  domain: string;
+  domain?: string;
   class?: string;
   loading?: 'lazy' | 'eager';
 }
 
-const { src, alt, domain, class: className = '', loading = 'lazy' } = Astro.props;
+const { src, alt, class: className = '', loading = 'lazy' } = Astro.props;
 ---
 
 <figure class:list={['overflow-hidden rounded-xl border border-line bg-parchment-100/70', className]}>
@@ -15,7 +15,6 @@ const { src, alt, domain, class: className = '', loading = 'lazy' } = Astro.prop
     <span class="size-2 rounded-full bg-tan-400/60"></span>
     <span class="size-2 rounded-full bg-gold-500/60"></span>
     <span class="size-2 rounded-full bg-steel-500/50"></span>
-    <span class="ml-2 truncate font-mono text-[10px] tracking-wide text-navy-600">{domain}</span>
     <svg
       class="ml-auto size-3 shrink-0 text-navy-600/70"
       viewBox="0 0 24 24"
