@@ -125,7 +125,7 @@ const bindTransition = () => {
 
     nav.loader = async () => {
       curtain.classList.add('is-on');
-      await Promise.all([original(), wait(180)]);
+      await Promise.all([original(), wait(720)]);
     };
   });
 
